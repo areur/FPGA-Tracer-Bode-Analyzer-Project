@@ -27,7 +27,7 @@ predictions.
 
 # Working with the repo
 
-**Tool versions:** Quartus Prime Lite `<version>` · Icarus Verilog `<iverilog -V>` · GTKWave `<version>`
+**Tool versions:** Quartus Prime Lite `24.1std` · Icarus Verilog `13.0` · GTKWave `3.3.127`
 
 ## Quartus project
 - Open `quartus/curve_tracer.qpf` with **File → Open Project**. Don't open the `.qsf` or the Verilog files by themselves.
