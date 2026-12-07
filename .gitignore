@@ -1,0 +1,44 @@
+# Quartus build output
+quartus/db/
+quartus/incremental_db/
+quartus/output_files/
+quartus/simulation/
+quartus/greybox_tmp/
+quartus/hc_output/
+*.qws
+*.bak
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.pin
+*.sld
+*.qdf
+*.qarlog
+*.qar
+c5_pin_model_dump.txt
+PLLJ_PLLSPE_INFO.txt
+
+# Icarus / GTKWave
+sim/build/
+*.vvp
+a.out
+*.vcd
+*.fst
+*.lxt
+*.lxt2
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# LTspice
+*.raw
+*.log
+*.net
+
+# OS
+.DS_Store
+Thumbs.db
