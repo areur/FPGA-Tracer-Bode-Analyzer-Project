@@ -13,6 +13,7 @@ predictions.
 
 
 # File format
+```
 ├── .gitignore
 ├── README.md          # Quartus version, how to build/sim/run, team param set
 ├── rtl/               # synthesizable Verilog only
@@ -22,6 +23,7 @@ predictions.
 ├── python/            # reference models (sqrt/fit, DFT+CORDIC), LUT generator
 ├── scripts/           # TA's plotting script, UART capture
 └── hardware/          # schematics, LTspice files, component values
+```
 
 # Working with the repo
 
