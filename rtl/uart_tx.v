@@ -22,6 +22,7 @@
 // Wiring: tx goes to the RX pin of a 3.3 V USB-to-UART adapter. Connect the
 // adapter's GND to the DE0-Nano's GND. Never connect a 5 V adapter.
 // ============================================================================
+`timescale 1ns/1ps
 module uart_tx #(
     parameter CLK_HZ = 50_000_000,
     parameter BAUD   = 115_200
