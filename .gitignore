@@ -29,6 +29,9 @@ a.out
 *.lxt
 *.lxt2
 
+# Makefile
+sim/.last_tb.mk
+
 # Python
 __pycache__/
 *.pyc

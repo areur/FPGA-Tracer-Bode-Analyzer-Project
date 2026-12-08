@@ -136,9 +136,12 @@ module tb_uart_tx;
     initial begin
         #(20_000_000);  // 20 ms; the test needs about 2.1 ms
         $display("FAIL: timeout, transmission never completed");
-        $dumpfile("tb_uart_tx.vcd");
-        $dumpvars(0, tb_uart_tx);
         $finish;
     end
 
+    //tb stuff
+    initial begin
+        $dumpfile("tb_uart_tx.vcd");
+        $dumpvars(0, tb_uart_tx);
+    end
 endmodule
