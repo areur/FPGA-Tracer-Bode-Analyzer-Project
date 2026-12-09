@@ -57,18 +57,35 @@ module TracerBodeAnalyzer(
 );
 
 
-
 //=======================================================
 //  REG/WIRE declarations
 //=======================================================
+	//////////// UART transmitter ////////////
+	wire        uart_tx;     // serial output, idles high -> USB-UART adapter RX
+	wire        uart_ready;  // high when a new byte can be accepted
+	reg  [7:0]  uart_data = 8'h00;   // byte to transmit
+	reg         uart_valid = 1'b0;   // asserted to request transmission of uart_data
+	wire        uart_rst;    // synchronous, active high
 
-
-
-
+	// power-on reset: assert uart_rst for the first 2^24-1 cycles after configuration
+	reg  [23:0] por_cnt = 24'hFFFFFF;
+	always @(posedge CLOCK_50)
+		if (por_cnt != 24'd0)
+			por_cnt <= por_cnt - 24'd1;
+	assign uart_rst = (por_cnt != 24'd0);
+	assign GPIO[7] = uart_tx; //assign the Pin leading to the USB's receiver to the transmitter of the uart
 //=======================================================
 //  Structural coding
 //=======================================================
-
-
-
+	uart_tx #(
+		.CLK_HZ(50_000_000),
+		.BAUD(115_200)
+	) TX (
+		.clk   (CLOCK_50),
+		.rst   (uart_rst),
+		.data  (uart_data),
+		.valid (uart_valid),
+		.ready (uart_ready),
+		.tx    (uart_tx)
+	);
 endmodule
