@@ -317,5 +317,5 @@ set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_uart_tx.v -section_id t
 
 set_global_assignment -name SDC_FILE TracerBodeAnalyzer.sset_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Topdc
 set_global_assignment -name VERILOG_FILE ../rtl/uart_tx.v
-set_global_assignment -name VERILOG_FILE ../rtl/TracerBodeAnalyzer.v
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/TracerBodeAnalyzer.sv
 set_global_assignment -name SDC_FILE TracerBodeAnalyzer.SDC
