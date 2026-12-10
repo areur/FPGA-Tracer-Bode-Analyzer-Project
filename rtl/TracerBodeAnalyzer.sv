@@ -60,20 +60,30 @@ module TracerBodeAnalyzer(
 //=======================================================
 //  REG/WIRE declarations
 //=======================================================
+	// SETTINGS
+	localparam FIELD_WIDTH = 20;
+
 	//////////// UART transmitter ////////////
-	wire        uart_tx;     // serial output, idles high -> USB-UART adapter RX
-	wire        uart_ready;  // high when a new byte can be accepted
-	reg  [7:0]  uart_data = 8'h00;   // byte to transmit
-	reg         uart_valid = 1'b0;   // asserted to request transmission of uart_data
-	wire        uart_rst;    // synchronous, active high
+	logic        uart_tx;     // serial output, idles high -> USB-UART adapter RX
+	logic        uart_ready;  // high when a new byte can be accepted
+	logic  [7:0]  uart_data = 8'h00;   // byte to transmit
+	logic         uart_valid = 1'b0;   // asserted to request transmission of uart_data
+	logic        uart_rst;    // synchronous, active high
 
 	// power-on reset: assert uart_rst for the first 2^24-1 cycles after configuration
-	reg  [23:0] por_cnt = 24'hFFFFFF;
-	always @(posedge CLOCK_50)
+	logic  [23:0] por_cnt = 24'hFFFFFF;
+	always_ff @(posedge CLOCK_50)
 		if (por_cnt != 24'd0)
 			por_cnt <= por_cnt - 24'd1;
 	assign uart_rst = (por_cnt != 24'd0);
 	assign GPIO[7] = uart_tx; //assign the Pin leading to the USB's receiver to the transmitter of the uart
+
+
+	// UART Sequencer
+	logic seq_start,seq_busy,seq_done;
+	logic [1:0] seq_lineType;
+	logic signed [(FIELD_WIDTH-1):0] seq_fields [0:2]; //up to 3 different fields for the sequencer to put in a line
+
 //=======================================================
 //  Structural coding
 //=======================================================
@@ -81,11 +91,26 @@ module TracerBodeAnalyzer(
 		.CLK_HZ(50_000_000),
 		.BAUD(115_200)
 	) TX (
-		.clk   (CLOCK_50),
-		.rst   (uart_rst),
-		.data  (uart_data),
-		.valid (uart_valid),
-		.ready (uart_ready),
-		.tx    (uart_tx)
+		.clk(CLOCK_50),
+		.rst(uart_rst), // INPUT - synchronous, active high
+		.data(uart_data), // INPUT - byte to send
+		.valid(uart_valid), // INPUT - request to send `data`
+		.ready(uart_ready), // OUTPUT - high when a new byte can be accepted
+		.tx(uart_tx) // OUTPUT - serial output, idles high
+	);
+
+	uart_sequencer #(
+		.FIELD_WIDTH(FIELD_WIDTH)
+	) uart_seq (
+		.clk(CLOCK_50), 
+		.rst(uart_rst), 
+		.start(seq_start), // INPUT - pulses to start the sequencing of a line
+		.line_type(seq_lineType), // INPUT - what does this line contain: 0 = IV, 1 = FIT, 2 = BODE, 3 = DONE
+		.field(seq_fields), // INPUT - the numbers (in binary) to include in this line
+		.busy(seq_busy), // OUTPUT - high if the sequencer is at work
+		.line_done(seq_done), // OUTPUT - high pulse when the sequencer is done
+		.tx_ready(uart_ready), // INPUT - TX's ready output
+		.tx_valid(uart_valid), // OUTPUT - tells TX that there is a byte ready for it to send
+		.byte_out(uart_data) // OUTPUT - 7 bits to send to UART to send to computer
 	);
 endmodule
