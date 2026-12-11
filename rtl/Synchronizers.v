@@ -1,18 +1,15 @@
 `timescale 1ns/1ps
-module moduleName #(
-    parameter syn_button_value = 1 // button is not allign within the clock changes between clock cycles. ix the misalignment
-    // pass through
-  ) (
+module Synchronizer (
     input wire clk,
-    input wire rst,
+    input wire rst, //synch high reset
     input wire Async,
     output wire Sync
   );
   reg sync_1, sync_2; // Synchronizer flip flop 1 and 2
 
-  always @(posedge clk or posedge rst)
+  always @(posedge clk)
   begin
-    if(!rst)
+    if(rst)
     begin
       sync_1 <= 0; // force rest to give sync_1&2 values before the intial case
       sync_2 <=0;
