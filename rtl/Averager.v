@@ -2,6 +2,7 @@
 
 // Averager: adds up 16 ADC samples per channel and divides by 16 (shift right 4)
 // Each channel has its own sum and counter, so interleaved samples (ch2, ch3, ch4, ch2...) work
+`timescale 1ns/1ps
 module Averager (
     input  wire        clk,
     input  wire        rst,       // synchronous, active high (same as uart_tx)
