@@ -50,6 +50,7 @@ Thumbs.db
 
 # from logs
 *.csv
+*.png
 
 
 rtl/fake_cycle_gen.sv
