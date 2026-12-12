@@ -4,6 +4,13 @@ IVFLAGS = -g2012 -Wall -I ../rtl
 BUILD   = build
 # All RTL sources, Verilog and SystemVerilog
 RTL     = $(wildcard ../rtl/*.v) $(wildcard ../rtl/*.sv)
+# -s $(TB) below makes the testbench the only top module (the TB module name must match
+# its file name), so TracerBodeAnalyzer is not simulated alongside every testbench.
+# Simulation-only models that live in tb/ (e.g. adc128s022_model.sv), named *_model.sv
+MODELS  = $(wildcard ../tb/*_model.sv)
+# Optional extra iverilog options, e.g. a parameter override:
+#   make sim TB=tb_curve_chain_adc IVEXTRA=-Ptb_curve_chain_adc.I_MAX_UA=30000
+IVEXTRA ?=
 
 # Remembers the last testbench run by `sim` so `make wave` can reuse it.
 # Make reads this file itself, so it works in cmd and in bash.
@@ -32,7 +39,7 @@ sim: # make sim TB=tb_uart_tx
 	$(if $(TB_SRC),,$(error No testbench found: ../tb/$(TB).sv or ../tb/$(TB).v))
 	@echo Running testbench $(TB_SRC)
 	$(MKDIR)
-	iverilog $(IVFLAGS) -o $(BUILD)/$(TB).vvp $(TB_SRC) $(RTL)
+	iverilog $(IVFLAGS) $(IVEXTRA) -s $(TB) -o $(BUILD)/$(TB).vvp $(TB_SRC) $(RTL) $(MODELS)
 	cd $(BUILD) && vvp $(TB).vvp
 	>.last_tb.mk echo LAST_TB=$(TB)
 

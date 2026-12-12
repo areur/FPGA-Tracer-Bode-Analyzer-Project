@@ -310,12 +310,27 @@ set_global_assignment -name EDA_NATIVELINK_SIMULATION_TEST_BENCH tb_uart_tx -sec
 set_global_assignment -name EDA_TEST_BENCH_NAME tb_uart_tx -section_id eda_simulation
 set_global_assignment -name EDA_DESIGN_INSTANCE_NAME NA -section_id tb_uart_tx
 set_global_assignment -name EDA_TEST_BENCH_MODULE_NAME tb_uart_tx -section_id tb_uart_tx
-set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Top
-set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Top
-set_global_assignment -name PARTITION_COLOR 16764057 -section_id Top
 set_global_assignment -name EDA_TEST_BENCH_FILE ../tb/tb_uart_tx.v -section_id tb_uart_tx
 
-set_global_assignment -name SDC_FILE TracerBodeAnalyzer.sset_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Topdc
+set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_id Topdc
+set_global_assignment -name PARTITION_NETLIST_TYPE SOURCE -section_id Topdc
+set_global_assignment -name PARTITION_FITTER_PRESERVATION_LEVEL PLACEMENT_AND_ROUTING -section_id Topdc
+set_global_assignment -name PARTITION_COLOR 16764057 -section_id Topdc
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/voltage_sweeper.sv
+set_global_assignment -name VERILOG_FILE ../rtl/square_root.v
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/seq_divider.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/pwm_dac.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/point_calc.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/output_controller.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/adc_spi_controller.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/fitter.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/uart_sequencer.sv
+set_global_assignment -name VERILOG_FILE ../rtl/Synchronizers.v
+set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/ram.sv
+set_global_assignment -name VERILOG_FILE ../rtl/Debouncer.v
+set_global_assignment -name VERILOG_FILE ../rtl/binary_to_decimal.v
+set_global_assignment -name VERILOG_FILE ../rtl/Averager.v
+set_global_assignment -name SDC_FILE TracerBodeAnalyzer.sdc
 set_global_assignment -name VERILOG_FILE ../rtl/uart_tx.v
 set_global_assignment -name SYSTEMVERILOG_FILE ../rtl/TracerBodeAnalyzer.sv
 set_global_assignment -name SDC_FILE TracerBodeAnalyzer.SDC

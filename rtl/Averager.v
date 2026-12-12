@@ -1,6 +1,6 @@
 
 
-// Averager: adds up 16 ADC samples per channel and divides by 16 (shift right 4)
+// Averager: adds up 16 ADC samples per channel and divides by 16 (shift right 4, rounded)
 // Each channel has its own sum and counter, so interleaved samples (ch2, ch3, ch4, ch2...) work
 `timescale 1ns/1ps
 module Averager (
@@ -18,6 +18,8 @@ module Averager (
     localparam
         SAMPLES = 16,             // how many samples to average
         SHIFT   = 4;              // divide by 16 = shift right 4 (2^4 = 16)
+    localparam [15:0]
+        ROUND   = 16'd8;          // half of 16, for rounding to nearest
 
     reg [15:0] sum   [0:7];       // 8 sums, one per channel, 16 bits (max 16*4095 = 65520)
     reg [4:0]  count [0:7];       // 8 counters, 5 bits so they can reach 16
@@ -53,9 +55,12 @@ module Averager (
 
             // all three channels full -> divide and finish
             if (count[2] == SAMPLES && count[3] == SAMPLES && count[4] == SAMPLES) begin
-                avg_ch2 <= sum[2][15:SHIFT];   // top 12 bits = sum / 16
-                avg_ch3 <= sum[3][15:SHIFT];
-                avg_ch4 <= sum[4][15:SHIFT];
+                // sum / 16, rounded to nearest: add half of 16 (= 8) before shifting.
+                // (just taking the top 12 bits rounds down, ~0.47 code low on average)
+                // No overflow: 16*4095 + 8 = 65528 still fits in 16 bits.
+                avg_ch2 <= (sum[2] + ROUND) >> SHIFT;
+                avg_ch3 <= (sum[3] + ROUND) >> SHIFT;
+                avg_ch4 <= (sum[4] + ROUND) >> SHIFT;
                 done    <= 1'b1;               // tell the sweeper the averages are ready
                 running <= 1'b0;               // stop until the next start
             end
